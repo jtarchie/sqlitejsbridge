@@ -79,7 +79,7 @@ func Register(jsCode string, opts ...Option) (*Bridge, error) {
 	return b, b.discoverAndRegister(rt)
 }
 
-func (b *Bridge) getRuntime() *goja.Runtime  { return b.pool.Get().(*goja.Runtime) }
+func (b *Bridge) getRuntime() *goja.Runtime   { return b.pool.Get().(*goja.Runtime) }
 func (b *Bridge) putRuntime(rt *goja.Runtime) { b.pool.Put(rt) }
 
 // ── Type conversion ──────────────────────────────────────────────────────────

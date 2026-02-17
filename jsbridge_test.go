@@ -31,7 +31,7 @@ func setupDB(t *testing.T, opts ...Option) *sql.DB {
 	if err != nil {
 		t.Fatalf("sql.Open failed: %v", err)
 	}
-	t.Cleanup(func() { db.Close() })
+	t.Cleanup(func() { _ = db.Close() })
 	return db
 }
 
@@ -510,7 +510,7 @@ func TestNonDeterministicUUID(t *testing.T) {
 
 func TestWithPrefix(t *testing.T) {
 	t.Skip("TestWithPrefix requires isolated test run - functions already registered without prefix")
-	
+
 	// This test demonstrates WithPrefix usage but cannot run alongside other tests
 	// due to global function registration. Run with: go test -run TestWithPrefix
 	db := setupDB(t, WithPrefix("js_"))

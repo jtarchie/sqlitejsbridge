@@ -1,0 +1,11 @@
+version: 3
+
+tasks:
+  default:
+    cmds:
+      - deno fmt .
+      - deno lint --fix *.ts
+      - deno check *.ts
+      - gofmt -w .
+      - golangci-lint run ./... --fix
+      - go test -v ./... -race
